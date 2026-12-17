@@ -96,7 +96,7 @@ const isAdmin=()=>S.me&&S.accts[S.me]?.role==="admin";
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const CFG=window.RN27_CONFIG||{};
 const SB=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!/TU-PROYECTO/.test(CFG.SUPABASE_URL))?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
-const mail=u=>u+"@rn27.app";
+const mail=u=>u+"@"+(CFG.EMAIL_DOMAIN||"gmail.com");
 const tr=m=>/Invalid login/i.test(m)?"Usuario o contraseña incorrectos. Si la olvidaste, pídele una nueva al administrador.":/already registered/i.test(m)?"Ese usuario ya existe.":/rate limit/i.test(m)?"Demasiados intentos. Espera unos minutos.":/at least 6|should be at least/i.test(m)?"La contraseña debe tener mínimo 6 caracteres.":m;
 const E=r=>{if(r.error)throw new Error(tr(r.error.message||"Error"));return r.data};
 const CONFIRM="En Supabase desactiva «Confirm email» (Authentication → Sign In / Providers → Email) y vuelve a intentar.";
@@ -108,7 +108,10 @@ async function getMe(force){
  if(!r)throw new Error("Esta cuenta no tiene acceso a la app.");ME=r;return r}
 const nextMonth=s=>{const d=new Date(s+"-01T12:00:00");d.setMonth(d.getMonth()+1);return d.toISOString().slice(0,7)+"-01"};
 const API={token:null,async call(method,path,body){
- if(!SB)throw new Error("Falta configurar config.js con los datos de tu proyecto de Supabase.");
+ if(!SB){
+  if(!CFG.SUPABASE_URL||!CFG.SUPABASE_ANON_KEY)throw new Error("No se encontró config.js o está vacío. Verifica que el archivo config.js esté subido junto a index.html en GitHub.");
+  if(/TU-PROYECTO|TU-ANON/.test(CFG.SUPABASE_URL+CFG.SUPABASE_ANON_KEY))throw new Error("config.js todavía tiene los valores de ejemplo. Pega tu Project URL y tu clave anon public de Supabase y guarda el archivo en GitHub.");
+  throw new Error("No se pudo cargar la librería de Supabase. Revisa tu internet o si algún bloqueador la está bloqueando (cdn.jsdelivr.net).");}
  body=body||{};const k=method+" "+path;let m;
  if(k==="GET status")return{needSetup:E(await SB.rpc("needs_setup"))};
  if(k==="POST setup"){const u=body.username;let r=await SB.auth.signUp({email:mail(u),password:body.password});
