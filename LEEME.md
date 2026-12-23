@@ -27,7 +27,7 @@ En **Authentication → Sign In / Providers → Email**:
 ## Paso 5 — Subir a GitHub y activar la página
 1. Crea una cuenta en https://github.com y un repositorio nuevo (ej. `rn27`).
 2. **Add file → Upload files** y sube TODO el contenido de esta carpeta
-   (index.html, config.js, supabase.sql, los dos .svg y este LEEME). Pulsa **Commit changes**.
+   (index.html, styles.css, app.js, config.js, supabase.sql, los dos .svg y los demás archivos). Pulsa **Commit changes**.
 3. Ve a **Settings → Pages**. En "Build and deployment" elige
    **Deploy from a branch**, rama **main**, carpeta **/ (root)** y **Save**.
 4. En 1 o 2 minutos tu app estará en: `https://TU-USUARIO.github.io/rn27/`
@@ -40,5 +40,8 @@ y puedes cambiar la contraseña de cualquiera.
 ## Cosas a tener en cuenta
 - Respaldo: Supabase → Table Editor → items → Export (CSV).
 - Los copiados de "fijos del mes anterior" quedan a nombre de quien los copia.
-- Los usuarios se identifican internamente como usuario@rn27.app (no se envía ningún correo).
+- Los usuarios se identifican internamente como usuario@gmail.com (valor EMAIL_DOMAIN de config.js). La app no envía correos. Si tienes un dominio propio con correo, puedes ponerlo ahí. No lo cambies después de crear usuarios.
 - Plan gratis de Supabase: pausa el proyecto si pasa 7 días sin uso; se reactiva desde su panel.
+
+## Salario
+Después de la base de datos, ejecuta `migracion-salario.sql` (o vuelve a crear todo con `supabase.sql`). Mira `GUIA-CODIGO.md` para ubicar cada parte del código.

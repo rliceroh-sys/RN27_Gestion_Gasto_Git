@@ -1,0 +1,131 @@
+/* ======================================================================
+   1. COLORES Y TEMA CLARO / OSCURO
+   Aquí se cambian los colores de toda la app (--ac = verde principal, --bg = fondo, --red = gastos, --grn = ahorro).
+   ====================================================================== */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f4f6f8;--card:#fff;--tx:#18202e;--mut:#6a7388;--bd:#e5e8ee;--ac:#0d9488;--ac2:#d9f2ee;--red:#e0532f;--grn:#16a34a;--sh:0 2px 10px rgba(20,30,50,.07);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1319;--card:#19202a;--tx:#eceff5;--mut:#98a2b6;--bd:#283040;--ac:#2dd4bf;--ac2:#143531;--red:#fb7c5a;--grn:#4ade80;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1319;--card:#19202a;--tx:#eceff5;--mut:#98a2b6;--bd:#283040;--ac:#2dd4bf;--ac2:#143531;--red:#fb7c5a;--grn:#4ade80;--sh:none;color-scheme:dark}
+/* ======================================================================
+   2. BASE DE LA PÁGINA
+   Cuerpo, tipografía y ancho máximo de la app.
+   ====================================================================== */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px))}
+/* ======================================================================
+   3. TARJETAS Y TARJETA VERDE DEL INICIO (HERO)
+   Las cajas blancas (.card) y la tarjeta verde grande con el resumen (.hero).
+   ====================================================================== */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,#0d9488,#0e7490);color:#fff;border:0}
+.hero .k{color:rgba(255,255,255,.8)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.k{font-size:13px;color:var(--mut)}
+h1,h2,h3{margin:0}
+h2{font-size:18px;margin-bottom:10px}
+/* ======================================================================
+   4. BOTONES Y CAMPOS DE TEXTO
+   Estilo de button, input y select; botón principal (.pri), pequeño (.sm), de borrar (.danger).
+   ====================================================================== */
+button,input,select{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;width:100%}
+button{cursor:pointer;width:auto}
+input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
+.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700;width:100%}
+.ghost{background:transparent}
+.sm{padding:6px 11px;font-size:14px;border-radius:10px}
+.danger{color:var(--red);border-color:var(--red)}
+/* ======================================================================
+   5. ENCABEZADO Y SELECTOR DE MES
+   Saludo con el logo (.top) y las flechas ‹ Mes › (.month).
+   ====================================================================== */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.month{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.month button{border:0;padding:6px 12px;border-radius:999px;background:transparent}
+.month b{min-width:110px;text-align:center;font-size:15px}
+/* ======================================================================
+   6. CHIPS DEL RESUMEN
+   Los cuadritos Fijos / Diarios / Ahorrado dentro de la tarjeta verde.
+   ====================================================================== */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(255,255,255,.18);border-radius:12px;padding:7px 11px;font-size:13px}
+.chip b{display:block;font-size:15px}
+/* ======================================================================
+   7. LISTA DE MOVIMIENTOS
+   Cada fila de gasto: ícono, descripción, valor (.item, .ic, .amt).
+   ====================================================================== */
+.item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd)}
+.item:last-child{border:0}
+.ic{width:42px;height:42px;border-radius:13px;background:var(--ac2);display:grid;place-items:center;font-size:21px;flex:none}
+.grow{flex:1;min-width:0}
+.grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amt{font-weight:700;white-space:nowrap}
+.neg{color:var(--red)}.pos{color:var(--grn)}
+/* ======================================================================
+   8. BARRAS DE PROGRESO Y PANTALLAS VACÍAS
+   Barras por categoría (.bar) y mensaje cuando no hay datos (.empty).
+   ====================================================================== */
+.bar{height:8px;border-radius:6px;background:var(--bd);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.empty{text-align:center;color:var(--mut);padding:22px 8px}
+.empty span{font-size:38px;display:block}
+/* ======================================================================
+   9. BARRA INFERIOR DE NAVEGACIÓN
+   Menú Inicio / Fijos / Diarios / Ahorros / Más (nav).
+   ====================================================================== */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{display:flex;max-width:640px;width:100%}
+nav button{flex:1;border:0;background:transparent;font-size:11px;color:var(--mut);padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:21px}
+nav button.on{color:var(--ac);font-weight:700}
+/* ======================================================================
+   10. BOTÓN FLOTANTE +
+   El círculo verde para agregar un movimiento (.fab).
+   ====================================================================== */
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--ac);color:#fff;border:0;font-size:32px;box-shadow:0 6px 18px rgba(13,148,136,.45);z-index:6;padding:0;line-height:1}
+/* ======================================================================
+   11. VENTANA EMERGENTE (MODAL)
+   Hoja que sube desde abajo: agregar gasto, crear usuario, cambiar clave (#modal, .sheet).
+   ====================================================================== */
+#modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+/* ======================================================================
+   12. FORMULARIO DE AGREGAR MOVIMIENTO
+   Selector Fijo/Diario/Ahorro (.seg), valor grande (.amtin), categorías (.cats), campos (.fld).
+   ====================================================================== */
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 4px;font-size:14px}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:var(--sh)}
+.amtin{font-size:30px;font-weight:800;text-align:center}
+.cats{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.cats button{padding:7px 12px;font-size:14px;border-radius:999px}
+.cats button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:13px;color:var(--mut);margin:0 0 4px 2px}
+/* ======================================================================
+   13. PANTALLA DE ENTRADA (LOGIN)
+   Tarjeta centrada con el logo, usuario y contraseña (.login, .err).
+   ====================================================================== */
+.login{max-width:380px;margin:9vh auto 0;text-align:center}
+.login .logo{font-size:54px}
+.err{color:var(--red);font-size:14px;min-height:18px;margin:6px 0}
+/* ======================================================================
+   14. OTROS
+   Fila de dos botones (.row2), contraseñas generadas (.pw), etiquetas (.tag).
+   ====================================================================== */
+.row2{display:flex;gap:8px}
+.pw{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:700;text-align:center;letter-spacing:1px;background:var(--ac2);border-radius:12px;padding:12px;margin:8px 0}
+.tag{font-size:11px;background:var(--ac2);color:var(--ac);padding:2px 8px;border-radius:999px;margin-left:6px;font-weight:700}
+
+/* ======================================================================
+   15. SALARIO (tarjeta "Te queda este mes")
+   Botón del salario, barra de uso del salario, aviso cuando te pasas.
+   ====================================================================== */
+.herotop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.salbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:600}
+.hero > .salbtn{margin-top:12px;width:100%;padding:11px;font-size:15px}
+.big.over{color:#fecaca}
+.hbar{height:9px;border-radius:6px;background:rgba(255,255,255,.25);margin:8px 0 2px;overflow:hidden}
+.hbar i{display:block;height:100%;background:#fff;border-radius:6px}
+.warn{margin-top:12px;background:rgba(0,0,0,.22);border-radius:10px;padding:8px 11px;font-size:14px}

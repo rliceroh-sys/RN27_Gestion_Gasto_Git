@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>RN27 Gestión de Gasto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ESTILOS: todo el diseño (colores, tarjetas, botones) está en styles.css -->
+<link rel="stylesheet" href="styles.css">
+
+<!-- CONFIGURACIÓN: tus datos de Supabase están en config.js -->
+<script src="config.js"></script>
+
+<!-- LIBRERÍA de Supabase (base de datos) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<!-- Aquí se dibuja toda la aplicación -->
+<div id="app"><div class="empty"><span>⏳</span>Cargando…</div></div>
+
+<!-- Aquí se dibujan las ventanas emergentes -->
+<div id="modal"></div>
+
+<!-- LÓGICA: todo el funcionamiento (usuarios, gastos, salario) está en app.js -->
+<script src="app.js"></script>
+</body>
+</html>
